@@ -15,6 +15,7 @@ import com.gr4vy.gr4vy_kotlin_client_app.ui.theme.Gr4vyKotlinClientAppTheme
 class AppCompatHostActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        applyQaSeed()
         enableEdgeToEdge()
         setContent {
             Gr4vyKotlinClientAppTheme {

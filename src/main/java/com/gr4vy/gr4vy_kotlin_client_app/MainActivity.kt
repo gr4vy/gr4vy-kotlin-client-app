@@ -39,6 +39,7 @@ import java.nio.charset.StandardCharsets
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        applyQaSeed()
         enableEdgeToEdge()
         setContent {
             Gr4vyKotlinClientAppTheme {
