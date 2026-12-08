@@ -5,10 +5,6 @@ import android.content.pm.ApplicationInfo
 import com.gr4vy.gr4vy_kotlin_client_app.data.PreferencesRepository
 import kotlinx.coroutines.runBlocking
 
-/**
- * Debug builds only. Writes the `qa_*` launch extras from gr4vy-kotlin's
- * `scripts/qa/android-seed.sh` into settings, because `adb` can't write DataStore.
- */
 fun Activity.applyQaSeed() {
     if (applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE == 0) return
     val extras = intent?.extras ?: return

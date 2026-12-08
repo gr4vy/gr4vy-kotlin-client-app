@@ -1253,9 +1253,8 @@ private fun showErrorResponse(
  */
 private fun handleGr4vyError(error: Exception, gr4vyId: String, onError: (String, String) -> Unit) {
     when (error) {
-        // The first call is still running. Leaving this screen would cancel it.
         is Gr4vyError.TokenizeInProgress -> {
-            Log.w("Gr4vy", "Tokenize in progress: ${error.message}")
+            Log.w("Gr4vy", "Tokenize in progress, ignored: the first call carries on")
         }
         is Gr4vyError.InvalidGr4vyId -> {
             Log.e("Gr4vy", "Invalid Gr4vy ID: ${error.message}")
