@@ -57,6 +57,7 @@ import com.gr4vy.sdk.Gr4vyError
 import com.gr4vy.sdk.Gr4vyServer
 import com.gr4vy.sdk.models.Gr4vyPaymentMethod
 import com.gr4vy.sdk.requests.Gr4vyCheckoutSessionRequest
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -1217,10 +1218,14 @@ private suspend fun sendTokenizeRequest(
             } catch (e: Gr4vyError.TokenizeInProgress) {
                 firstCallRunning = true
                 Log.w("Gr4vy", "Tokenize in progress, ignored: the first call carries on")
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 handleGr4vyError(e, trimmedGr4vyId, onError)
             }
             
+    } catch (e: CancellationException) {
+        throw e
     } catch (e: Exception) {
         showErrorResponse("Unexpected Error", e.message ?: "An unknown error occurred", onError)
     } finally {
