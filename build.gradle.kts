@@ -76,7 +76,7 @@ dependencies {
     implementation(libs.androidx.appcompat)
 
     // Gr4vy SDK
-    implementation("com.gr4vy:gr4vy-kotlin:1.3.0")
+    implementation("com.gr4vy:gr4vy-kotlin:2.0.0")
     
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)

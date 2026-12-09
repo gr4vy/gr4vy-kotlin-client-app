@@ -1074,6 +1074,7 @@ private suspend fun sendTokenizeRequest(
     onSuccess: (String) -> Unit
 ) {
     onLoading(true)
+    var firstCallRunning = false
     
     try {
             // Validate required admin settings
@@ -1213,6 +1214,9 @@ private suspend fun sendTokenizeRequest(
                     }
                     onSuccess(displayResponse)
                 }
+            } catch (e: Gr4vyError.TokenizeInProgress) {
+                firstCallRunning = true
+                Log.w("Gr4vy", "Tokenize in progress, ignored: the first call carries on")
             } catch (e: Exception) {
                 handleGr4vyError(e, trimmedGr4vyId, onError)
             }
@@ -1220,7 +1224,7 @@ private suspend fun sendTokenizeRequest(
     } catch (e: Exception) {
         showErrorResponse("Unexpected Error", e.message ?: "An unknown error occurred", onError)
     } finally {
-        onLoading(false)
+        if (!firstCallRunning) onLoading(false)
     }
 }
 
